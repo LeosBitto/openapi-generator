@@ -1,5 +1,6 @@
 {{^vendorExtensions.x-sse}}{{!
   }}{{#useResponseEntity}}{{!
+    }}{{#useBeanValidation}}{{#useSpringBuiltInValidation}}{{^isVoid}}@Valid {{/isVoid}}{{/useSpringBuiltInValidation}}{{/useBeanValidation}}{{!
     }}{{#reactive}}Mono<{{/reactive}}{{!
     }}{{^reactive}}{{#responseWrapper}}{{.}}<{{/responseWrapper}}{{/reactive}}{{!
     }}ResponseEntity<{{!
@@ -36,7 +37,10 @@
       }}{{/vendorExtensions.x-reactive-return-except-list-of-string}}{{!
     }}{{/reactive}}{{!
     }}{{^reactive}}{{!
-      }}{{#useBeanValidation}}{{^isVoid}}{{^returnContainer}}@Valid {{/returnContainer}}{{/isVoid}}{{/useBeanValidation}}{{!
+      }}{{#useBeanValidation}}{{^isVoid}}{{!
+        }}{{^returnContainer}}@Valid {{/returnContainer}}{{!
+        }}{{#returnContainer}}{{#useSpringBuiltInValidation}}@Valid {{/useSpringBuiltInValidation}}{{/returnContainer}}{{!
+      }}{{/isVoid}}{{/useBeanValidation}}{{!
       }}{{#responseWrapper}}{{.}}<{{/responseWrapper}}{{>returnTypes}}{{#responseWrapper}}>{{/responseWrapper}}{{!
     }}{{/reactive}}{{!
   }}{{/useResponseEntity}}{{!

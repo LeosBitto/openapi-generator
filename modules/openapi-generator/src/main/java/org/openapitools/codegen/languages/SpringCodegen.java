@@ -321,7 +321,7 @@ public class SpringCodegen extends AbstractJavaCodegen
         cliOptions
                 .add(CliOption.newBoolean(USE_BEANVALIDATION, "Use BeanValidation API annotations", useBeanValidation));
         cliOptions.add(CliOption.newBoolean(USE_SPRING_BUILT_IN_VALIDATION,
-                "Disable `@Validated` at the class level when using built-in validation.",
+                "Disable class-level `@Validated` and add method-level `@Valid` to non-void API responses when `useBeanValidation` is enabled.",
                 useSpringBuiltInValidation));
         cliOptions.add(CliOption.newBoolean(PERFORM_BEANVALIDATION,
                 "Use Bean Validation Impl. to perform BeanValidation", performBeanValidation));
@@ -391,7 +391,7 @@ public class SpringCodegen extends AbstractJavaCodegen
         cliOptions.add(CliOption.newBoolean(VALIDATE_RESPONSE_ENTITY,
                 "Add `@Valid` to the `ResponseEntity` body type when enabled. Requires `useResponseEntity` and `useBeanValidation`. "
                         + "Executable return-value validation then requires an implementation of `ValueExtractor<ResponseEntity<@ExtractedValue ?>>`. "
-                        + "When disabled, no `@Valid` is added to the `ResponseEntity` return type, including nested collection elements.",
+                        + "When disabled, no `@Valid` is added inside `ResponseEntity`, including on nested collection elements.",
                 validateResponseEntity));
         cliOptions.add(CliOption.newBoolean(GENERATE_GENERIC_RESPONSE_ENTITY,
                 "Use a generic type for the `ResponseEntity` wrapping return values of generated API methods. "

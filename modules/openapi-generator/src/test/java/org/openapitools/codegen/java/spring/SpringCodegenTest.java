@@ -2120,6 +2120,27 @@ public class SpringCodegenTest {
                 "default ResponseEntity<List<String>> getNames(");
     }
 
+    @DataProvider
+    public Object[][] builtInResponseValidationOptions() {
+        return new Object[][]{
+                {true, true, "@Valid ResponseEntity<List<@Valid Pet>>", "ResponseEntity<Void>"},
+                {false, true, "@Valid List<@Valid Pet>", "void"},
+                {true, false, "ResponseEntity<List<Pet>>", "ResponseEntity<Void>"},
+                {false, false, "List<Pet>", "void"},
+        };
+    }
+
+    @Test(dataProvider = "builtInResponseValidationOptions")
+    public void shouldAnnotateResponseMethodsForBuiltInValidation(boolean responseEntity, boolean beanValidation,
+                                                                String petsReturnType, String emptyReturnType) throws IOException {
+        Map<String, File> files = generateFromContract("src/test/resources/3_0/spring/collection-response-validation.yaml", SPRING_BOOT,
+                Map.of(USE_SPRING_BOOT3, true, USE_SPRING_BUILT_IN_VALIDATION, true, USE_RESPONSE_ENTITY, responseEntity,
+                        USE_BEANVALIDATION, beanValidation, VALIDATE_RESPONSE_ENTITY, true, USE_TAGS, true));
+        assertThat(Files.readString(files.get("CollectionApi.java").toPath())).contains(
+                "default " + petsReturnType + " getPets(",
+                "default " + emptyReturnType + " getNothing(");
+    }
+
     @Test
     public void shouldOnlyMoveValidationOntoBodiesWrappedInReactiveResponseEntities() throws IOException {
         Map<String, File> files = generateFromContract("src/test/resources/3_0/spring/collection-response-validation.yaml", SPRING_BOOT,
